@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>for arzyelaaaa</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+
+    background:
+      radial-gradient(circle at top, #1a2a6c, #000 70%);
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2}
+    to{opacity:1}
+}
+
+#startFlower {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    cursor: pointer;
+    animation: glow 2s infinite;
+}
+
+#flower {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    transform: translate(-50%, -50%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate{
+    from{transform:translate(-50%,-50%) rotate(0deg)}
+    to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+.petal {
+    position: absolute;
+    width: 50px;
+    height: 90px;
+    background: linear-gradient(to top, #ff7eb3, #ffd1e8);
+    border-radius: 50%;
+    top: 40px;
+    left: 85px;
+    transform-origin: bottom center;
+    transform: scale(0);
+    animation: bloom 2s ease forwards;
+}
+
+#message {
+    position: absolute;
+    top: 15%;
+    width: 100%;
+    font-size: 28px;
+    opacity: 0;
+}
+
+.photo {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background-size: cover;
+    background-position: center;
+    animation: float 7s linear forwards;
+    filter: drop-shadow(0 0 12px hotpink);
+
+    clip-path: path("M45 15 C45 0 0 0 0 30 C0 55 45 80 45 80 C45 80 90 55 90 30 C90 0 45 0 45 15 Z");
+}
+
+.spark {
+    position: absolute;
+    color: #ffd1e8;
+    font-size: 16px;
+    animation: spark 1.5s ease-out forwards;
+}
+
+@keyframes bloom {
+    to { transform: rotate(var(--r)) scale(1); }
+}
+
+@keyframes glow {
+    0%,100% { text-shadow: 0 0 10px #ffb6d5; }
+    50% { text-shadow: 0 0 30px #ffd1e8; }
+}
+
+@keyframes float {
+    from { transform: translateY(0) scale(0.8); opacity: 1; }
+    to { transform: translateY(-900px) scale(1.2); opacity: 0; }
+}
+
+@keyframes spark {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="message"></div>
+<div id="startFlower">🌸</div>
+
+<div id="flower">
+    <div class="petal" style="--r:0deg"></div>
+    <div class="petal" style="--r:45deg"></div>
+    <div class="petal" style="--r:90deg"></div>
+    <div class="petal" style="--r:135deg"></div>
+    <div class="petal" style="--r:180deg"></div>
+    <div class="petal" style="--r:225deg"></div>
+    <div class="petal" style="--r:270deg"></div>
+    <div class="petal" style="--r:315deg"></div>
+</div>
+
+<script>
+for(let i=0;i<130;i++){
+    const s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*window.innerWidth+"px";
+    s.style.top=Math.random()*window.innerHeight+"px";
+    s.style.animationDelay=Math.random()*3+"s";
+    document.body.appendChild(s);
+}
+
+const startFlower = document.getElementById('startFlower');
+const flower = document.getElementById('flower');
+const message = document.getElementById('message');
+
+const text = "🌸 FOR YOU ARNIS LUCUUU CANTII DAN MENGGEMASKAN 🌸";
+let index=0;
+
+const photos = ["foto1.png","foto2.png","foto3.png"];
+
+startFlower.addEventListener('click', () => {
+
+    for (let i = 0; i < 30; i++) {
+        const s = document.createElement('div');
+        s.className = 'spark';
+        s.innerHTML = '❀';
+        s.style.left = startFlower.offsetLeft + 'px';
+        s.style.top = startFlower.offsetTop + 'px';
+        s.style.setProperty('--x', (Math.random()*300-150)+'px');
+        s.style.setProperty('--y', (Math.random()*300-150)+'px');
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1500);
+    }
+
+    startFlower.style.display = 'none';
+    flower.style.display = 'block';
+
+    message.style.opacity=1;
+    const typing=setInterval(()=>{
+        message.innerHTML+=text[index];
+        index++;
+        if(index>=text.length) clearInterval(typing);
+    },80);
+
+    setInterval(() => {
+        const p = document.createElement('div');
+        p.className = 'photo';
+
+        const randomPhoto = photos[Math.floor(Math.random()*photos.length)];
+        p.style.backgroundImage = `url('${randomPhoto}')`;
+
+        p.style.left = Math.random() * window.innerWidth + 'px';
+        p.style.bottom = '-100px';
+        p.style.transform = `rotate(${Math.random()*30-15}deg)`;
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 7000);
+    }, 600);
+});
+</script>
+
+</body>
+</html>
